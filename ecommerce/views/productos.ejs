@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <nav>
+    <h1>Mi E-Commerce</h1>
+    <div>
+      <a href="/">Inicio</a>
+      <a href="/productos">Productos</a>
+      <a href="/carrito">Carrito</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="producto">
+      <img src="/img/remera.jpg" alt="Remera">
+      <h3>Remera básica</h3>
+      <p>$4500</p>
+      <button onclick="agregarAlCarrito('Remera básica', 4500)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <img src="/img/zapatillas.jpg" alt="Zapatillas">
+      <h3>Zapatillas Urban</h3>
+      <p>$18500</p>
+      <button onclick="agregarAlCarrito('Zapatillas Urban', 18500)">Agregar</button>
+    </div>
+
+    <div class="producto">
+      <img src="/img/gorra.jpg" alt="Gorra">
+      <h3>Gorra Classic</h3>
+      <p>$3200</p>
+      <button onclick="agregarAlCarrito('Gorra Classic', 3200)">Agregar</button>
+    </div>
+  </main>
+
+  <script src="/js/carrito.js"></script>
+</body>
+</html>

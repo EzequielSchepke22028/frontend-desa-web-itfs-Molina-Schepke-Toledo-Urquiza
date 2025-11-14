@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .error { color: red; font-size: 0.9em; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Crear Cuenta</h2>
+
+    <form id="registerForm">
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+      <small class="error" id="nombreError"></small>
+
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+      <small class="error" id="emailError"></small>
+
+      <input type="password" name="password" placeholder="Contraseña" required>
+      <small class="error" id="passwordError"></small>
+
+      <input type="tel" name="telefono" placeholder="Teléfono (opcional)">
+      <small class="error" id="telefonoError"></small>
+
+      <button type="submit">Registrarse</button>
+    </form>
+  </div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let valid = true;
+
+  const nombre = e.target.nombre.value.trim();
+  const email = e.target.email.value.trim();
+  const password = e.target.password.value.trim();
+  const telefono = e.target.telefono.value.trim();
+
+  // Limpiar errores previos
+  ['nombreError','emailError','passwordError','telefonoError']
+    .forEach(id => document.getElementById(id).textContent = '');
+
+  // Validaciones
+  if (!nombre) {
+    document.getElementById('nombreError').textContent = 'El nombre es obligatorio';
+    valid = false;
+  }
+
+  if (!email) {
+    document.getElementById('emailError').textContent = 'El correo es obligatorio';
+    valid = false;
+  } else if (!/\S+@\S+\.\S+/.test(email)) {
+    document.getElementById('emailError').textContent = 'Formato de correo inválido';
+    valid = false;
+  }
+
+  if (!password) {
+    document.getElementById('passwordError').textContent = 'La contraseña es obligatoria';
+    valid = false;
+  } else if (password.length < 6) {
+    document.getElementById('passwordError').textContent = 'Debe tener al menos 6 caracteres';
+    valid = false;
+  }
+
+  if (telefono && !/^[0-9]{7,15}$/.test(telefono)) {
+    document.getElementById('telefonoError').textContent = 'Teléfono inválido';
+    valid = false;
+  }
+
+  if (!valid) return;
+
+  // Enviar al backend
+  try {
+    const response = await fetch('http://localhost:3000/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre, email, password, telefono })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert('Registro exitoso');
+      window.location.href = '../pages/login.html';
+    } else {
+      alert('Error: ' + (data.message || 'No se pudo registrar'));
+    }
+
+  } catch (error) {
+    alert('Error al conectar con el servidor: ' + error.message);
+  }
+});
+</script>
+
+</body>
+</html>
